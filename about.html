@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Tentang Saya | PortfolioSuite</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Google Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1" rel="stylesheet"/>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: "#F4EFE3",
+                        cream: "#FBF8F0",
+                        ink: "#111111",
+                        red: "#E03C31",
+                        blue: "#0B4EA2",
+                        yellow: "#F7C600"
+                    },
+                    fontFamily: {
+                        display: ["Archivo Black", "sans-serif"],
+                        body: ["Space Grotesk", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        /* Bauhaus primitives */
+        .b-grid {
+            background-image:
+                linear-gradient(to right, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(17, 17, 17, 0.06) 1px, transparent 1px);
+            background-size: 80px 80px;
+        }
+        .b-card {
+            border: 3px solid #111111;
+            background: #FBF8F0;
+        }
+        .b-card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .b-card-hover:hover {
+            transform: translate(-6px, -6px);
+            box-shadow: 8px 8px 0 0 #111111;
+        }
+        .b-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border: 3px solid #111111;
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .b-btn:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 6px 6px 0 0 #111111;
+        }
+        .b-btn:active {
+            transform: translate(0, 0);
+            box-shadow: none;
+        }
+        .b-label {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            font-size: 0.72rem;
+        }
+        .shape-triangle {
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+        }
+        .shape-half {
+            border-radius: 999px 999px 0 0;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1; transform: none; transition: none; }
+        }
+    </style>
+    <link rel="stylesheet" href="animations.css">
+</head>
+<body class="bg-paper text-ink font-body antialiased selection:bg-yellow selection:text-ink overflow-x-hidden">
+
+    <header class="w-full top-0 sticky z-50 bg-paper border-b-4 border-ink">
+        <nav class="flex justify-between items-center px-6 md:px-10 py-4 w-full max-w-7xl mx-auto">
+            <a href="index.html" class="flex items-center gap-3">
+                <span class="flex items-center gap-1 logo-mark" aria-hidden="true">
+                    <span class="block w-3.5 h-3.5 bg-red"></span>
+                    <span class="block w-3.5 h-3.5 bg-blue rounded-full"></span>
+                    <span class="block w-0 h-0 border-l-[7px] border-l-transparent border-r-[7px] border-r-transparent border-b-[12px] border-b-yellow"></span>
+                </span>
+                <span class="font-display text-xl md:text-2xl tracking-tight">PortfolioSuite</span>
+            </a>
+
+            <div class="hidden md:flex gap-10 items-center">
+                <a class="font-bold text-sm uppercase tracking-widest text-ink/60 hover:text-ink transition-colors link-underline" href="index.html">Work</a>
+                <a class="font-bold text-sm uppercase tracking-widest text-ink border-b-4 border-red pb-1" href="about.html">About</a>
+                <a class="font-bold text-sm uppercase tracking-widest text-ink/60 hover:text-ink transition-colors link-underline" href="kontak.html">Contact</a>
+                <a href="kontak.html" class="b-btn bg-yellow text-ink px-5 py-2.5 text-xs">Hire Me</a>
+            </div>
+
+            <button id="menu-toggle" class="md:hidden text-ink p-2 focus:outline-none" aria-label="Toggle Menu">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+        </nav>
+
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-paper border-b-4 border-ink px-6 py-6 flex flex-col gap-2">
+            <a class="text-ink/70 hover:text-ink font-bold text-base uppercase tracking-widest py-3 border-b border-ink/15" href="index.html">Work</a>
+            <a class="text-ink font-bold text-base uppercase tracking-widest py-3 border-b border-ink/15" href="about.html">About</a>
+            <a class="text-ink/70 hover:text-ink font-bold text-base uppercase tracking-widest py-3 border-b border-ink/15" href="kontak.html">Contact</a>
+            <a href="kontak.html" class="b-btn bg-yellow text-ink w-full py-3.5 text-xs mt-3">Hire Me</a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 md:px-10 pt-14 md:pt-20 pb-20 md:pb-24">
+
+        <!-- Hero / Intro -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center mb-20 md:mb-28">
+            <div class="lg:col-span-5 relative px-4 sm:px-0">
+                <div class="absolute -top-6 -left-6 w-24 h-24 bg-yellow rounded-full border-[3px] border-ink anim-float"></div>
+                <div class="absolute -bottom-8 -right-6 w-24 h-24 md:w-32 md:h-32 bg-blue shape-triangle anim-drift"></div>
+                <div class="absolute top-1/3 -right-8 w-12 h-24 bg-red hidden md:block anim-pulse"></div>
+
+                <div class="relative b-card overflow-hidden shadow-[10px_10px_0_0_#111111] anim-pop d-2">
+                    <img class="w-full aspect-[4/5] object-cover" alt="A vibrant and professional portrait of a web developer in a brightly lit studio." src="img/IMG_9522.JPG"/>
+                </div>
+
+                <div class="absolute -bottom-5 -right-2 md:-bottom-6 md:-right-6 w-20 h-20 md:w-28 md:h-28 bg-red border-[3px] border-ink flex items-center justify-center anim-swing">
+                    <span class="text-paper font-display text-2xl md:text-3xl leading-none">&lt;/&gt;</span>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col gap-6 mt-10 lg:mt-0">
+                <p class="b-label inline-block self-start bg-blue text-paper px-3 py-2 anim-rise d-1">Halo! Saya Developer Anda</p>
+                <h1 class="font-display uppercase text-4xl sm:text-5xl md:text-6xl leading-[0.95] tracking-tight anim-rise d-2">
+                    Membangun Web <span class="text-blue">Berkinerja Tinggi</span> &amp; <span class="bg-yellow px-2 inline-block">Terstruktur</span>.
+                </h1>
+                <div class="max-w-xl space-y-4 text-ink/75 font-medium text-base md:text-lg anim-rise d-3">
+                    <p>
+                        Halo, saya seorang Web Developer yang berfokus pada pengembangan aplikasi web modern yang aman, responsif, dan mudah dikembangkan.
+                    </p>
+                    <p>
+                        Menggunakan ekosistem PHP dan Laravel, saya membangun solusi backend tangguh serta mengintegrasikannya dengan antarmuka frontend yang intuitif untuk menghadirkan pengalaman pengguna yang optimal.
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4 mt-2 anim-rise d-4">
+                    <a href="index.html#karya" class="b-btn bg-ink text-paper px-8 py-4 text-xs w-full sm:w-auto">Lihat Proyek Saya</a>
+                    <a href="#" class="b-btn bg-cream text-ink px-8 py-4 text-xs w-full sm:w-auto">Unduh CV</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEKSI KEAHLIAN UTAMA (WEB DEVELOPER) -->
+        <section class="mb-20 md:mb-28">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-10 gap-4 border-b-4 border-ink pb-6 reveal">
+                <div>
+                    <p class="b-label text-ink/50 mb-3">01 — Skills</p>
+                    <h2 class="font-display uppercase text-4xl md:text-5xl leading-none">Keahlian Utama</h2>
+                </div>
+                <span class="b-label text-ink/50">Web Development</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6" data-reveal-group>
+                <!-- Card Utama: Laravel & PHP -->
+                <div class="sm:col-span-2 b-card b-card-hover bg-blue text-paper p-8 flex flex-col gap-4">
+                    <span class="material-symbols-outlined text-4xl">code</span>
+                    <h3 class="font-display uppercase text-2xl md:text-3xl leading-tight">Laravel &amp; PHP Development</h3>
+                    <p class="text-paper/80 font-medium">Pengembangan aplikasi web backend yang aman dan efisien menggunakan arsitektur MVC, Eloquent ORM, serta sistem autentikasi modern.</p>
+                </div>
+
+                <!-- Card 2: RESTful API -->
+                <div class="b-card b-card-hover bg-cream p-8 flex flex-col gap-4">
+                    <span class="material-symbols-outlined text-4xl text-blue">api</span>
+                    <h4 class="b-label">RESTful API Design</h4>
+                    <p class="text-ink/70 font-medium">Merancang dan mengintegrasikan API yang scalable untuk integrasi antar layanan dan aplikasi mobile.</p>
+                </div>
+
+                <!-- Card 3: Database Management -->
+                <div class="b-card b-card-hover bg-red text-paper p-8 flex flex-col gap-4">
+                    <span class="material-symbols-outlined text-4xl">database</span>
+                    <h4 class="b-label text-paper/80">Database Management</h4>
+                    <p class="text-paper/80 font-medium">Perancangan struktur basis data relational (MySQL/PostgreSQL) dengan optimasi query dan migrasi teratur.</p>
+                </div>
+
+                <!-- Card 4: Frontend Development -->
+                <div class="sm:col-span-2 md:col-span-1 b-card b-card-hover bg-yellow p-8 flex flex-col gap-4">
+                    <span class="material-symbols-outlined text-4xl">devices</span>
+                    <h4 class="b-label">Frontend Integration</h4>
+                    <p class="text-ink/75 font-medium">HTML5, CSS3/Tailwind CSS, dan JavaScript untuk antarmuka yang responsif.</p>
+                </div>
+
+                <!-- Card 5: Modern Web Tooling & Tech Stack -->
+                <div class="sm:col-span-2 md:col-span-3 b-card b-card-hover bg-cream p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                    <div class="max-w-xl">
+                        <h4 class="font-display uppercase text-2xl md:text-3xl leading-tight mb-3">Pengelolaan Kode &amp; Alur Kerja</h4>
+                        <p class="text-ink/70 font-medium">Penerapan best-practice pengembangan web dengan kontrol versi Git, pengujian terstruktur, serta optimasi performa aplikasi.</p>
+                    </div>
+                    <div class="flex shrink-0 -space-x-3">
+                        <div class="w-14 h-14 border-[3px] border-ink bg-red text-paper flex items-center justify-center font-bold text-[10px] uppercase">PHP</div>
+                        <div class="w-14 h-14 border-[3px] border-ink bg-blue text-paper flex items-center justify-center font-bold text-[10px] uppercase">Laravel</div>
+                        <div class="w-14 h-14 border-[3px] border-ink bg-yellow text-ink flex items-center justify-center font-bold text-[10px] uppercase">MySQL</div>
+                        <div class="w-14 h-14 border-[3px] border-ink bg-ink text-paper flex items-center justify-center font-bold text-[10px] uppercase">Git</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="relative bg-ink text-paper p-10 sm:p-14 md:p-20 text-center overflow-hidden reveal">
+            <div class="absolute -top-20 -left-20 w-64 h-64 rounded-full bg-yellow border-[3px] border-ink pointer-events-none"></div>
+            <div class="absolute -bottom-24 -right-16 w-72 h-72 bg-red shape-triangle pointer-events-none"></div>
+            <div class="absolute top-8 right-10 w-10 h-10 bg-blue rounded-full hidden md:block pointer-events-none"></div>
+
+            <div class="relative z-10 flex flex-col items-center gap-6">
+                <p class="b-label text-paper/60">Mari Bekerja Sama</p>
+                <h2 class="font-display uppercase text-4xl sm:text-5xl md:text-6xl leading-[0.95]">Mari <span class="text-yellow">Berkolaborasi</span>!</h2>
+                <p class="text-paper/75 text-base md:text-lg max-w-lg font-medium">Punya proyek web yang ingin diwujudkan? Mari kita buat sistem yang tangguh dan handal bersama.</p>
+                <a class="b-btn bg-yellow text-ink px-10 py-4 text-xs mt-2" href="kontak.html">Hubungi Saya Sekarang</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="w-full bg-paper border-t-4 border-ink">
+        <div class="flex flex-col md:flex-row justify-between items-center px-6 md:px-10 py-10 w-full max-w-7xl mx-auto gap-6">
+            <div class="flex items-center gap-3">
+                <span class="flex items-center gap-1" aria-hidden="true">
+                    <span class="block w-3 h-3 bg-red"></span>
+                    <span class="block w-3 h-3 bg-blue rounded-full"></span>
+                    <span class="block w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-b-[10px] border-b-yellow"></span>
+                </span>
+                <div class="font-display text-xl">PortfolioSuite</div>
+            </div>
+            <div class="flex flex-col items-center md:items-end gap-3 w-full md:w-auto">
+                <div class="flex flex-wrap justify-center gap-4 md:gap-8">
+                    <a class="text-ink/70 hover:text-red transition-colors font-bold text-xs uppercase tracking-widest" href="#">Privacy</a>
+                    <a class="text-ink/70 hover:text-red transition-colors font-bold text-xs uppercase tracking-widest" href="#">Terms</a>
+                    <a class="text-ink/70 hover:text-red transition-colors font-bold text-xs uppercase tracking-widest" href="#">GitHub</a>
+                    <a class="text-ink/70 hover:text-red transition-colors font-bold text-xs uppercase tracking-widest" href="#">LinkedIn</a>
+                </div>
+                <p class="text-ink/50 text-xs text-center md:text-right">© 2024 PortfolioSuite. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            if (menuToggle && mobileMenu) {
+                menuToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                document.addEventListener('click', (e) => {
+                    if (!mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            }
+
+            // Scroll reveal
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('reveal');
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>

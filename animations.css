@@ -1,0 +1,205 @@
+/* ============================================================
+   Bauhaus Motion System
+   Geometric, mechanical, and deliberate — motion follows form.
+   ============================================================ */
+
+/* ---------- Keyframes ---------- */
+@keyframes b-rise {
+    from { opacity: 0; transform: translateY(32px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes b-pop {
+    0%   { opacity: 0; transform: scale(0.92) rotate(-2deg); }
+    60%  { opacity: 1; transform: scale(1.02) rotate(0.5deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes b-slide-right {
+    from { opacity: 0; transform: translateX(-40px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes b-spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes b-spin-reverse {
+    to { transform: rotate(-360deg); }
+}
+
+@keyframes b-float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-16px); }
+}
+
+@keyframes b-swing {
+    0%, 100% { transform: rotate(-7deg); }
+    50%      { transform: rotate(7deg); }
+}
+
+@keyframes b-pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.1); }
+}
+
+@keyframes b-drift {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33%      { transform: translate(10px, -12px) rotate(4deg); }
+    66%      { transform: translate(-8px, 8px) rotate(-3deg); }
+}
+
+@keyframes b-slide-arrow {
+    0%, 100% { transform: translateX(0); }
+    50%      { transform: translateX(6px); }
+}
+
+/* ---------- Page-load entrance ---------- */
+.anim-rise {
+    animation: b-rise 0.8s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+}
+
+.anim-pop {
+    animation: b-pop 0.9s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+}
+
+.anim-slide-right {
+    animation: b-slide-right 0.8s cubic-bezier(0.22, 0.9, 0.3, 1) both;
+}
+
+/* Stagger helpers */
+.d-1 { animation-delay: 0.1s; }
+.d-2 { animation-delay: 0.2s; }
+.d-3 { animation-delay: 0.3s; }
+.d-4 { animation-delay: 0.4s; }
+.d-5 { animation-delay: 0.5s; }
+.d-6 { animation-delay: 0.6s; }
+
+/* ---------- Continuous geometric motion ---------- */
+.anim-spin-slow {
+    animation: b-spin 34s linear infinite;
+}
+
+.anim-spin-reverse {
+    animation: b-spin-reverse 26s linear infinite;
+}
+
+.anim-float {
+    animation: b-float 7s ease-in-out infinite;
+}
+
+.anim-swing {
+    animation: b-swing 5s ease-in-out infinite;
+    transform-origin: 50% 90%;
+}
+
+.anim-pulse {
+    animation: b-pulse 5s ease-in-out infinite;
+}
+
+.anim-drift {
+    animation: b-drift 14s ease-in-out infinite;
+}
+
+/* ---------- Micro-interactions ---------- */
+.link-underline {
+    position: relative;
+}
+
+.link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 100%;
+    height: 3px;
+    background: #E03C31;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.25s ease;
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+    transform: scaleX(1);
+}
+
+.logo-mark span {
+    transition: transform 0.3s cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+
+.logo-mark:hover span:nth-child(1) { transform: rotate(45deg); }
+.logo-mark:hover span:nth-child(2) { transform: scale(1.25); }
+.logo-mark:hover span:nth-child(3) { transform: translateY(-3px); }
+
+.social-tile i,
+.social-tile .material-symbols-outlined {
+    transition: transform 0.25s ease;
+}
+
+.social-tile:hover i,
+.social-tile:hover .material-symbols-outlined {
+    transform: rotate(-8deg) scale(1.15);
+}
+
+/* Arrow nudge on cards and buttons */
+.group:hover .arrow-nudge {
+    animation: b-slide-arrow 0.9s ease-in-out infinite;
+}
+
+/* Marquee pauses when pointed at */
+.marquee:hover,
+.marquee-track:hover {
+    animation-play-state: paused;
+}
+
+/* Form field focus accent */
+.field:focus-within label {
+    color: #E03C31;
+}
+
+.field input:focus,
+.field textarea:focus {
+    box-shadow: 6px 6px 0 0 #111111;
+    transform: translate(-3px, -3px);
+}
+
+/* ---------- Scroll reveal (JS adds/removes these) ---------- */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 0.9, 0.3, 1);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .anim-rise,
+    .anim-pop,
+    .anim-slide-right,
+    .anim-spin-slow,
+    .anim-spin-reverse,
+    .anim-float,
+    .anim-swing,
+    .anim-pulse,
+    .anim-drift,
+    .group:hover .arrow-nudge {
+        animation: none !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+        transform: none;
+        box-shadow: none;
+    }
+}

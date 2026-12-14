@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="id">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>PortfolioSuite | Portofolio Kreatif</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: "#F4EFE3",
+                        cream: "#FBF8F0",
+                        ink: "#111111",
+                        red: "#E03C31",
+                        blue: "#0B4EA2",
+                        yellow: "#F7C600"
+                    },
+                    fontFamily: {
+                        display: ["Archivo Black", "sans-serif"],
+                        body: ["Space Grotesk", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        /* Bauhaus primitives */
+        .b-grid {
+            background-image:
+                linear-gradient(to right, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(17, 17, 17, 0.06) 1px, transparent 1px);
+            background-size: 80px 80px;
+        }
+        .b-card {
+            border: 3px solid #111111;
+            background: #FBF8F0;
+        }
+        .b-card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .b-card-hover:hover {
+            transform: translate(-6px, -6px);
+            box-shadow: 8px 8px 0 0 #111111;
+        }
+        .b-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border: 3px solid #111111;
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .b-btn:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 6px 6px 0 0 #111111;
+        }
+        .b-btn:active {
+            transform: translate(0, 0);
+            box-shadow: none;
+        }
+        .b-label {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            font-size: 0.72rem;
+        }
+        .shape-triangle {
+            clip-path: polygon(50% 0%, 100% 100%, 0% 100%);
+        }
+        .shape-half {
+            border-radius: 999px 999px 0 0;
+        }
+
+        /* Marquee */
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+        .marquee {
+            animation: marquee 24s linear infinite;
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .marquee { animation: none; }
+            .reveal { opacity: 1; transform: none; transition: none; }
+        }
+    </style>
+    <link rel="stylesheet" href="animations.css">
+</head>
+<body class="bg-paper text-ink font-body antialiased selection:bg-yellow selection:text-ink overflow-x-hidden">
+
+    <!-- TopNavBar -->
+    <header class="w-full top-0 sticky z-50 bg-paper border-b-4 border-ink">
+        <nav class="flex justify-between items-center px-6 md:px-10 py-4 w-full max-w-7xl mx-auto">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <span class="flex items-center gap-1 logo-mark" aria-hidden="true">
+                    <span class="block w-3.5 h-3.5 bg-red"></span>
+                    <span class="block w-3.5 h-3.5 bg-blue rounded-full"></span>
+                    <span class="block w-0 h-0 border-l-[7px] border-l-transparent border-r-[7px] border-r-transparent border-b-[12px] border-b-yellow"></span>
+                </span>
+                <span class="font-display text-xl md:text-2xl tracking-tight">PortfolioSuite</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex gap-10 items-center">
+                <a class="font-bold text-sm uppercase tracking-widest text-ink border-b-4 border-red pb-1" href="index.html">Work</a>
+                <a class="font-bold text-sm uppercase tracking-widest text-ink/60 hover:text-ink transition-colors link-underline" href="about.html">About</a>
+                <a class="font-bold text-sm uppercase tracking-widest text-ink/60 hover:text-ink transition-colors link-underline" href="kontak.html">Contact</a>
+                <a href="kontak.html" class="b-btn bg-yellow text-ink px-5 py-2.5 text-xs">Rekrut Saya</a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="menu-toggle" class="md:hidden text-ink p-2 focus:outline-none" aria-label="Toggle Menu">
+                <span class="material-symbols-outlined text-3xl">menu</span>
+            </button>
+
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-paper border-b-4 border-ink px-6 py-6 flex flex-col gap-2 md:hidden z-50">
+                <a class="text-ink font-bold font-body text-base uppercase tracking-widest py-3 border-b border-ink/15" href="index.html">Karya</a>
+                <a class="text-ink/70 hover:text-ink font-bold font-body text-base uppercase tracking-widest py-3 border-b border-ink/15" href="about.html">Tentang</a>
+                <a class="text-ink/70 hover:text-ink font-bold font-body text-base uppercase tracking-widest py-3 border-b border-ink/15" href="kontak.html">Kontak</a>
+                <a href="kontak.html" class="b-btn bg-yellow text-ink px-6 py-3.5 text-xs text-center mt-3 w-full">Rekrut Saya</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="relative b-grid border-b-4 border-ink overflow-hidden">
+            <div class="absolute -top-24 -left-24 w-64 h-64 md:w-80 md:h-80 rounded-full border-[3px] border-dashed border-ink/20 pointer-events-none anim-spin-slow"></div>
+            <div class="absolute top-10 right-6 w-16 h-16 bg-red hidden lg:block pointer-events-none anim-pulse"></div>
+            <div class="absolute bottom-10 left-1/3 w-10 h-10 bg-blue rounded-full hidden lg:block pointer-events-none anim-float"></div>
+
+            <div class="max-w-7xl mx-auto px-6 md:px-10 py-16 md:py-24 grid grid-cols-1 md:grid-cols-12 gap-14 md:gap-10 items-center relative">
+                <div class="md:col-span-7 z-10 order-2 md:order-1">
+                    <p class="b-label inline-block bg-blue text-paper px-3 py-2 mb-6 anim-rise d-1">Seniman Digital &amp; Pengembang Kreatif</p>
+                    <h1 class="font-display uppercase text-5xl sm:text-6xl lg:text-[88px] leading-[0.92] tracking-tight mb-8 anim-rise d-2">
+                        Mengubah
+                        <span class="inline-block bg-red text-paper px-2 -rotate-1">Kekacauan</span>
+                        menjadi
+                        <span class="text-blue underline decoration-yellow decoration-8 underline-offset-4">Tujuan</span>.
+                    </h1>
+                    <p class="font-body text-base md:text-lg text-ink/75 max-w-lg mb-10 font-medium anim-rise d-3">
+                        Sebuah studio multidisiplin yang melampaui batas-batas kemungkinan di web melalui tipografi yang berani, warna-warna cerah, dan interaksi yang disengaja.
+                    </p>
+                    <div class="flex flex-wrap gap-4 anim-rise d-4">
+                        <a href="#karya" class="b-btn bg-ink text-paper px-8 py-4 text-xs">Lihat Proyek</a>
+                        <a href="#tentang" class="b-btn bg-cream text-ink px-8 py-4 text-xs">Baca Cerita</a>
+                    </div>
+                </div>
+
+                <div class="md:col-span-5 relative order-1 md:order-2">
+                    <div class="absolute -top-6 -right-4 w-24 h-24 md:w-36 md:h-36 bg-yellow rounded-full border-[3px] border-ink anim-float"></div>
+                    <div class="absolute -bottom-8 -left-6 w-20 h-20 md:w-32 md:h-32 bg-blue shape-triangle anim-drift"></div>
+                    <div class="absolute top-1/3 -right-8 w-14 h-28 bg-red hidden md:block anim-pulse"></div>
+                    <div class="relative b-card overflow-hidden shadow-[10px_10px_0_0_#111111] anim-pop d-2">
+                        <img class="w-full h-[350px] sm:h-[450px] md:h-[560px] object-cover" alt="Kolase digital yang energik menampilkan bentuk geometris 3D tebal" src="img/8cbf66aa-09c0-44d2-8d3b-fc7c1af7891e.png"/>
+                    </div>
+                    <div class="absolute -bottom-6 left-4 md:left-8 w-16 h-16 md:w-20 md:h-20 bg-ink text-yellow flex items-center justify-center border-[3px] border-ink anim-swing">
+                        <span class="material-symbols-outlined text-2xl md:text-3xl">play_arrow</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Projects Grid Section -->
+        <section id="karya" class="px-6 md:px-10 py-16 md:py-24 bg-cream border-b-4 border-ink scroll-mt-24">
+            <div class="max-w-7xl mx-auto">
+                <div class="mb-12 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6">
+                    <div>
+                        <p class="b-label text-ink/50 mb-3">02 — Karya</p>
+                        <h2 class="font-display uppercase text-4xl md:text-5xl leading-none">Proyek Pilihan</h2>
+                        <p class="font-body text-ink/70 mt-4 max-w-md">Sekilas tentang alkimia digital yang kami lakukan.</p>
+                    </div>
+                    <a class="b-btn bg-yellow text-ink px-5 py-3 text-xs whitespace-nowrap" href="#karya">Lihat semua karya</a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8" data-reveal-group>
+                    <a href="https://oppastudiofoto.kesug.com/?i=1" class="md:col-span-8 b-card b-card-hover group cursor-pointer bg-paper overflow-hidden flex flex-col justify-between">
+                        <div class="h-[250px] sm:h-[400px] overflow-hidden border-b-[3px] border-ink">
+                            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Vanguard Apparel Streetwear" src="img/opp.png"/>
+                        </div>
+                        <div class="p-6 flex justify-between items-center gap-4">
+                            <div>
+                                <p class="b-label text-ink/55 mb-2">Identitas Merek / Web</p>
+                                <h3 class="font-display uppercase text-xl md:text-2xl leading-tight">Studi foto dan percetakan</h3>
+                            </div>
+                            <span class="material-symbols-outlined text-3xl shrink-0 group-hover:translate-x-2 transition-transform">arrow_forward</span>
+                        </div>
+                    </a>
+
+                    <a href="proyek-neon-dreams.html" class="md:col-span-4 b-card b-card-hover group cursor-pointer bg-yellow overflow-hidden md:mt-12 flex flex-col justify-between">
+                        <div class="h-[300px] sm:h-[400px] md:h-[520px] overflow-hidden border-b-[3px] border-ink">
+                            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Neon Dreams Photography" src="img/a.png"/>
+                        </div>
+                        <div class="p-6 flex justify-between items-end gap-4">
+                            <div>
+                                <p class="b-label text-ink/60 mb-2">Fotografi</p>
+                                <h3 class="font-display uppercase text-xl md:text-2xl leading-tight">Neon Dreams</h3>
+                            </div>
+                            <span class="material-symbols-outlined text-2xl shrink-0 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                        </div>
+                    </a>
+
+                    <a href="https://ucup2009.github.io/website_kopi_nusantara/" class="md:col-span-5 b-card b-card-hover group cursor-pointer bg-blue text-paper overflow-hidden flex flex-col justify-between">
+                        <div class="h-[200px] sm:h-[300px] overflow-hidden border-b-[3px] border-ink">
+                            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Blobby World 3D Animation" src="img/kopi.png"/>
+                        </div>
+                        <div class="p-6 flex justify-between items-end gap-4">
+                            <div>
+                                <p class="b-label text-paper/70 mb-2">Web</p>
+                                <h3 class="font-display uppercase text-xl md:text-2xl leading-tight">Kopi Nusantara</h3>
+                            </div>
+                            <span class="material-symbols-outlined text-2xl shrink-0 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                        </div>
+                    </a>
+
+                    <a href="proyek-green-horizon.html" class="md:col-span-7 b-card b-card-hover group cursor-pointer bg-red text-paper overflow-hidden md:-mt-12 flex flex-col justify-between">
+                        <div class="h-[200px] sm:h-[300px] overflow-hidden border-b-[3px] border-ink">
+                            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Green Horizon Editorial Design" src="img/lab.png"/>
+                        </div>
+                        <div class="p-6 flex justify-between items-end gap-4">
+                            <div>
+                                <p class="b-label text-paper/70 mb-2">Web management</p>
+                                <h3 class="font-display uppercase text-xl md:text-2xl leading-tight">Dashboard Lab</h3>
+                            </div>
+                            <span class="material-symbols-outlined text-2xl shrink-0 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marquee Running Text -->
+        <section class="py-5 md:py-7 overflow-hidden border-b-4 border-ink bg-ink text-yellow">
+            <div class="flex whitespace-nowrap marquee w-max">
+                <div class="flex items-center gap-8 px-8">
+                    <span class="font-display uppercase text-xl md:text-3xl flex items-center gap-6">
+                        <span class="w-4 h-4 bg-red inline-block shrink-0"></span> "Karya yang Benar-benar Visioner"
+                    </span>
+                    <span class="font-display uppercase text-xl md:text-3xl flex items-center gap-6">
+                        <span class="w-4 h-4 bg-blue rounded-full inline-block shrink-0"></span> "Transformasi Merek Kami"
+                    </span>
+                    <span class="font-display uppercase text-xl md:text-3xl flex items-center gap-6">
+                        <span class="w-4 h-4 bg-yellow inline-block shrink-0"></span> "Grid yang Terasa Hidup!"
+                    </span>
+                    <span class="font-display uppercase text-xl md:text-3xl flex items-center gap-6">
+                        <span class="w-0 h-0 border-l-[9px] border-l-transparent border-r-[9px] border-r-transparent border-b-[16px] border-b-red inline-block shrink-0"></span> "Sihir Digital Murni"
+                    </span>
+                </div>
+                <!-- Duplicate for seamless loop -->
+                <div class="flex items-center gap-8 px-8" aria-hidden="true">
+                    <span class="font-display uppercase text-xl md:text-3xl flex items-center gap-6">
+                        <span class="w-4 h-4 bg-red inline-block shrink-0"></span> "Karya yang Benar-benar Visioner"
+                    </span>
+                    <span class="font-display uppercase text-xl md:text-3xl flex items-center gap-6">
+                        <span class="w-4 h-4 bg-blue rounded-full inline-block shrink-0"></span> "Transformasi Merek Kami"
+                    </span>
+                    <span class="font-display uppercase text-xl md:text-3xl flex items-center gap-6">
+                        <span class="w-4 h-4 bg-yellow inline-block shrink-0"></span> "Grid yang Terasa Hidup!"
+                    </span>
+                    <span class="font-display uppercase text-xl md:text-3xl flex items-center gap-6">
+                        <span class="w-0 h-0 border-l-[9px] border-l-transparent border-r-[9px] border-r-transparent border-b-[16px] border-b-red inline-block shrink-0"></span> "Sihir Digital Murni"
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tentang Section / Testimonials -->
+        <section id="tentang" class="px-6 md:px-10 py-16 md:py-24 bg-paper border-b-4 border-ink scroll-mt-24">
+            <div class="max-w-7xl mx-auto">
+                <div class="mb-12 text-center md:text-left">
+                    <p class="b-label text-ink/50 mb-3">03 — Testimoni</p>
+                    <h2 class="font-display uppercase text-4xl md:text-5xl leading-none">Apa Kata Klien</h2>
+                    <p class="font-body text-ink/70 mt-4">Kolaborasi yang menghasilkan dampak nyata bagi bisnis mereka.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8" data-reveal-group>
+                    <div class="b-card b-card-hover p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex gap-1.5 mb-6">
+                                <span class="w-3 h-3 bg-red"></span>
+                                <span class="w-3 h-3 bg-blue rounded-full"></span>
+                                <span class="w-3 h-3 bg-yellow"></span>
+                            </div>
+                            <p class="font-body text-lg leading-relaxed font-medium">"PortfolioSuite tidak hanya membangun situs web; mereka membangun sebuah pengalaman. Tingkat konversi kami naik tiga kali lipat karena orang-orang ingin terus menggulir halaman."</p>
+                        </div>
+                        <div class="flex items-center gap-4 mt-8 pt-6 border-t-[3px] border-ink">
+                            <div class="w-12 h-12 rounded-full border-[3px] border-ink overflow-hidden shrink-0">
+                                <img class="w-full h-full object-cover" alt="Potret Sarah Chen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCCKdIEbM4-nsbYHYeAMOBDHrlnnzVpmKHeU4nvVtKbgE8Dap5vEExp38fheCgToZKrWII1nrKC5RAj3bIpyLmnNBPv_wlN2x0iA2m0DuMi5pkMSRcO4FuJgA7lNlxFYVLTgA_AgUI-io134BRW6Gpp-1lGFu1om3JTmaXKW0i7YBf28-7SAn8rD_MR023LfmqRjhIDvujlYBtUqz0C-H0DjM900urWbRbjxJDfk9Eha1qqCWgsOmauH-_OQUmi2KchXCO1Q9mpjtU7"/>
+                            </div>
+                            <div>
+                                <p class="font-bold text-sm uppercase tracking-wider">Sarah Chen</p>
+                                <p class="text-xs text-ink/60">Klien</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="b-card b-card-hover p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex gap-1.5 mb-6">
+                                <span class="w-3 h-3 bg-blue"></span>
+                                <span class="w-3 h-3 bg-yellow rounded-full"></span>
+                                <span class="w-3 h-3 bg-red"></span>
+                            </div>
+                            <p class="font-body text-lg leading-relaxed font-medium">"Tingkat pemikiran kreatif yang diberikan untuk kampanye kami tidak seperti apa pun yang pernah kami lihat. Benar-benar dinamis dan mendobrak batas desain."</p>
+                        </div>
+                        <div class="flex items-center gap-4 mt-8 pt-6 border-t-[3px] border-ink">
+                            <div class="w-12 h-12 rounded-full border-[3px] border-ink overflow-hidden shrink-0">
+                                <img class="w-full h-full object-cover" alt="Potret Marcus Thorne" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPiKf_1zNV9JF8x4NGwi_lQoQBFXe6SV14LQBaI9idIkVwYVF6X50e7qg88CAWYA8iagoKJiaLEPUrQpnpIvFr7McUH-PxvR9DjVmH1fd-yD9ma4gZBsuDtgN9-Txn6ShhMz9VuPgg1-gFE4-le0Hti1eJc40K0VAwryVvcJPyLOaSKVPJByvDXmhnytlGDuGg3vY03vVUuoJB3QY3kSNWsL0a70tpzATp3NIBuipdS8ZSBNMqKIX4hKiyu7zqCEXHPq9wKPavNijB"/>
+                            </div>
+                            <div>
+                                <p class="font-bold text-sm uppercase tracking-wider">Marcus Thorne</p>
+                                <p class="text-xs text-ink/60">Klien</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="b-card b-card-hover p-8 flex flex-col justify-between">
+                        <div>
+                            <div class="flex gap-1.5 mb-6">
+                                <span class="w-3 h-3 bg-yellow"></span>
+                                <span class="w-3 h-3 bg-red rounded-full"></span>
+                                <span class="w-3 h-3 bg-blue"></span>
+                            </div>
+                            <p class="font-body text-lg leading-relaxed font-medium">"Menyenangkan, fungsional, dan selaras sempurna dengan gaya merek kami. Animasi mikro membuat seluruh portofolio terasa hidup."</p>
+                        </div>
+                        <div class="flex items-center gap-4 mt-8 pt-6 border-t-[3px] border-ink">
+                            <div class="w-12 h-12 rounded-full border-[3px] border-ink overflow-hidden shrink-0">
+                                <img class="w-full h-full object-cover" alt="Potret Elara Vance" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUSm6bmDGOjCZYBJQeu-EcRDsWGIvpCOyy8LwFRiPJ_yjRLpHvjrGMR27CoX7Vxfia6N1FLQoqy7WSk1e1TwnlOSd02-JIRahrgG5EMsfXQhqbkLU3v-QqnQqfJh8J9dW2388G6XUqlk0mkPNj6X1uRRd-jJ0T_yNr4yZh7yBseQ60XOM9TEwP9AyeCXVUIP-4pAy7VnAL_6GqrOc-WrBdqnojGkl6haKnCBt9THOuWdbsJCpneyXvnsv5Dr0-GIPv9czr2KeO2Ibl"/>
+                            </div>
+                            <div>
+                                <p class="font-bold text-sm uppercase tracking-wider">Elara Vance</p>
+                                <p class="text-xs text-ink/60">Klien</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kontak / Call to Action Section -->
+        <section id="kontak" class="relative px-6 md:px-10 py-16 md:py-24 bg-red text-paper text-center overflow-hidden scroll-mt-24">
+            <div class="absolute -top-16 -left-16 w-56 h-56 md:w-72 md:h-72 rounded-full bg-yellow border-[3px] border-ink pointer-events-none anim-pulse"></div>
+            <div class="absolute -bottom-20 -right-10 w-64 h-64 md:w-80 md:h-80 bg-blue shape-triangle opacity-90 pointer-events-none anim-drift"></div>
+            <div class="absolute top-10 right-10 w-12 h-12 bg-ink hidden md:block pointer-events-none anim-spin-slow"></div>
+
+            <div class="max-w-4xl mx-auto relative z-10 reveal">
+                <p class="b-label text-paper/80 mb-4">04 — Mari Bekerja Sama</p>
+                <h2 class="font-display uppercase text-4xl sm:text-5xl md:text-6xl leading-[0.95] mb-6">
+                    Siap untuk membuat sesuatu yang <span class="bg-yellow text-ink px-2 inline-block -rotate-1">Luar Biasa</span>?
+                </h2>
+                <p class="font-body text-base md:text-xl mb-10 max-w-2xl mx-auto font-medium">
+                    Saat ini menerima proyek baru untuk kuartal ini. Mari ciptakan sesuatu yang tidak bisa diabaikan dunia.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="kontak.html" class="b-btn bg-yellow text-ink px-10 py-4 text-sm">Mulai Proyek</a>
+                    <a href="#hero" class="b-btn bg-transparent text-paper px-10 py-4 text-sm">Kembali ke Atas</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full bg-paper border-t-4 border-ink">
+        <div class="flex flex-col md:flex-row justify-between items-center px-6 md:px-10 py-10 w-full max-w-7xl mx-auto gap-6 text-center md:text-left">
+            <div class="flex items-center gap-3">
+                <span class="flex items-center gap-1" aria-hidden="true">
+                    <span class="block w-3 h-3 bg-red"></span>
+                    <span class="block w-3 h-3 bg-blue rounded-full"></span>
+                    <span class="block w-0 h-0 border-l-[6px] border-l-transparent border-r-[6px] border-r-transparent border-b-[10px] border-b-yellow"></span>
+                </span>
+                <div class="font-display text-xl">PortfolioSuite</div>
+            </div>
+            <div class="flex flex-col md:flex-row gap-4 md:gap-8 items-center text-ink/70 font-bold text-xs uppercase tracking-widest">
+                <div class="flex flex-wrap justify-center gap-4 md:gap-8">
+                    <a class="hover:text-red transition-colors" href="#">Privasi</a>
+                    <a class="hover:text-red transition-colors" href="#">Ketentuan</a>
+                    <a class="hover:text-red transition-colors" href="#">Twitter</a>
+                    <a class="hover:text-red transition-colors" href="#">LinkedIn</a>
+                </div>
+                <span class="text-ink/50">© 2026 PortfolioSuite. Hak cipta dilindungi undang-undang.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts (Micro-interactions & Responsive Menu) -->
+    <script>
+        // 1. Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 2. Staggered Scroll Reveal (Bauhaus snap-in)
+        const revealTargets = new Set(document.querySelectorAll('.reveal'));
+
+        document.querySelectorAll('[data-reveal-group]').forEach(group => {
+            [...group.children].forEach((child, i) => {
+                child.classList.add('reveal');
+                child.style.transitionDelay = `${i * 90}ms`;
+                revealTargets.add(child);
+            });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                el.classList.add('is-visible');
+                observer.unobserve(el);
+
+                const delay = parseFloat(el.style.transitionDelay || '0') * 1000;
+                setTimeout(() => {
+                    el.classList.remove('reveal', 'is-visible');
+                    el.style.transitionDelay = '';
+                }, 650 + delay);
+            });
+        }, { threshold: 0.12 });
+
+        revealTargets.forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
