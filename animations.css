@@ -203,3 +203,268 @@
         box-shadow: none;
     }
 }
+
+/* ---------- Hero 3D Exploded View ---------- */
+.exploded-stage {
+    perspective: 1400px;
+    perspective-origin: 50% 50%;
+}
+
+.exploded-scene {
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(1);
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+.exploded-stage.is-exploded .exploded-scene {
+    transform: rotateX(calc(16deg + var(--rx, 0deg))) rotateY(calc(-22deg + var(--ry, 0deg))) scale(0.88);
+}
+
+.exploded-stage.is-interacting .exploded-scene {
+    transition: transform 0.16s ease-out;
+}
+
+.ex-layer {
+    transform-style: preserve-3d;
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.55s ease,
+                box-shadow 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+}
+
+/* Layer 0: Blueprint wireframe backplate */
+.ex-layer-grid {
+    background-image:
+        linear-gradient(to right, rgba(17, 17, 17, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 17, 17, 0.16) 1px, transparent 1px);
+    background-size: 28px 28px;
+    background-color: rgba(251, 248, 240, 0.72);
+    border: 2px dashed rgba(17, 17, 17, 0.65);
+    opacity: 0;
+    transform: translate3d(0, 0, -6px);
+    pointer-events: none;
+}
+
+.exploded-stage.is-exploded .ex-layer-grid {
+    opacity: 1;
+    transform: translate3d(-34px, 28px, -110px);
+}
+
+/* Layer 1: Geometric accent shapes */
+.ex-shape-yellow {
+    transform: translate3d(0, 0, -3px);
+}
+.exploded-stage.is-exploded .ex-shape-yellow {
+    transform: translate3d(30px, -26px, -55px);
+}
+
+.ex-shape-blue {
+    transform: translate3d(0, 0, -2px);
+}
+.exploded-stage.is-exploded .ex-shape-blue {
+    transform: translate3d(-28px, 24px, -35px);
+}
+
+.ex-shape-red {
+    transform: translate3d(0, 0, 0px);
+}
+.exploded-stage.is-exploded .ex-shape-red {
+    transform: translate3d(36px, 6px, 25px);
+}
+
+/* Layer 2: Hard Bauhaus ink shadow plane */
+.ex-layer-shadow {
+    background: #111111;
+    transform: translate3d(10px, 10px, -2px);
+    pointer-events: none;
+}
+
+.exploded-stage.is-exploded .ex-layer-shadow {
+    transform: translate3d(22px, 22px, -65px);
+}
+
+/* Layer 2.5: Paper mat frame */
+.ex-layer-frame {
+    border: 3px solid #111111;
+    background: #FBF8F0;
+    opacity: 0;
+    transform: translate3d(0, 0, -1px);
+    pointer-events: none;
+}
+
+.exploded-stage.is-exploded .ex-layer-frame {
+    opacity: 1;
+    transform: translate3d(-8px, 6px, 10px);
+    box-shadow: 0 18px 28px -14px rgba(17, 17, 17, 0.25);
+}
+
+/* Layer 3: Main photo frame */
+.ex-layer-photo {
+    transform: translate3d(0, 0, 0px);
+}
+
+.exploded-stage.is-exploded .ex-layer-photo {
+    transform: translate3d(0, -6px, 55px);
+    box-shadow: 0 28px 42px -14px rgba(17, 17, 17, 0.42);
+}
+
+/* Layer 3.5: Foreground viewfinder reticle overlay */
+.ex-layer-reticle {
+    border: 2px dashed rgba(17, 17, 17, 0.55);
+    opacity: 0;
+    transform: translate3d(0, 0, 2px);
+    pointer-events: none;
+}
+
+.exploded-stage.is-exploded .ex-layer-reticle {
+    opacity: 1;
+    transform: translate3d(10px, -12px, 95px);
+}
+
+/* Layer 4: Foreground play/explode badge */
+.ex-layer-badge {
+    transform: translate3d(0, 0, 4px);
+    cursor: pointer;
+}
+
+.exploded-stage.is-exploded .ex-layer-badge {
+    transform: translate3d(-18px, 16px, 125px);
+    box-shadow: 6px 6px 0 0 #E03C31;
+}
+
+/* Layer 5: Floating callout tags (visible only in exploded view) */
+.ex-tag {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.92);
+    transition: opacity 0.45s ease 0.18s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
+    pointer-events: none;
+}
+
+.exploded-stage.is-exploded .ex-tag {
+    opacity: 1;
+    transform: translate3d(0, 0, 30px) scale(1);
+}
+
+/* Dashed diagonal axis lines joining corners across Z-depth */
+.ex-guide-line {
+    opacity: 0;
+    stroke-dasharray: 5 5;
+    transition: opacity 0.45s ease 0.15s;
+}
+
+.exploded-stage.is-exploded .ex-guide-line {
+    opacity: 0.55;
+}
+
+@media (max-width: 767px) {
+    .exploded-stage.is-exploded .exploded-scene {
+        transform: rotateX(12deg) rotateY(-15deg) scale(0.85);
+    }
+    .exploded-stage.is-exploded .ex-layer-grid {
+        transform: translate3d(-20px, 18px, -75px);
+    }
+    .exploded-stage.is-exploded .ex-layer-shadow {
+        transform: translate3d(16px, 16px, -40px);
+    }
+    .exploded-stage.is-exploded .ex-layer-frame {
+        transform: translate3d(-5px, 4px, 8px);
+    }
+    .exploded-stage.is-exploded .ex-layer-photo {
+        transform: translate3d(0, -4px, 38px);
+    }
+    .exploded-stage.is-exploded .ex-layer-reticle {
+        transform: translate3d(6px, -8px, 68px);
+    }
+    .exploded-stage.is-exploded .ex-layer-badge {
+        transform: translate3d(-10px, 10px, 90px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .exploded-scene,
+    .ex-layer,
+    .ex-tag {
+        transition: none !important;
+    }
+}
+
+/* ---------- Magnetic Type (Interactive Kinetic Typography) ---------- */
+.magnetic-type {
+    cursor: default;
+}
+
+.mag-word {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+.mag-slot {
+    display: inline-block;
+    position: relative;
+}
+
+.mag-char {
+    display: inline-block;
+    will-change: transform;
+    transform-origin: 50% 60%;
+    transition: color 0.18s ease, text-shadow 0.18s ease;
+}
+
+.mag-char.is-pulled {
+    text-shadow: 3px 3px 0 #E03C31;
+}
+
+.text-blue .mag-char.is-pulled {
+    text-shadow: 3px 3px 0 #F7C600;
+}
+
+.bg-yellow .mag-char.is-pulled {
+    text-shadow: 3px 3px 0 #0B4EA2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mag-char {
+        transform: none !important;
+        text-shadow: none !important;
+        transition: none !important;
+    }
+}
+
+/* ---------- About Photo 3D Exploded View Overrides ---------- */
+.ex-about-yellow {
+    transform: translate3d(0, 0, -3px);
+}
+.exploded-stage.is-exploded .ex-about-yellow {
+    transform: translate3d(-30px, -26px, -55px);
+}
+
+.ex-about-blue {
+    transform: translate3d(0, 0, -2px);
+}
+.exploded-stage.is-exploded .ex-about-blue {
+    transform: translate3d(28px, 26px, -35px);
+}
+
+.ex-about-red {
+    transform: translate3d(0, 0, 0px);
+}
+.exploded-stage.is-exploded .ex-about-red {
+    transform: translate3d(36px, -8px, 25px);
+}
+
+.ex-about-badge {
+    transform: translate3d(0, 0, 4px);
+    cursor: pointer;
+}
+.exploded-stage.is-exploded .ex-about-badge {
+    transform: translate3d(22px, 18px, 130px);
+    box-shadow: 6px 6px 0 0 #111111;
+}
+
+@media (max-width: 767px) {
+    .exploded-stage.is-exploded .ex-about-badge {
+        transform: translate3d(12px, 12px, 90px);
+    }
+}

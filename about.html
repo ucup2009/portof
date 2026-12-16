@@ -148,22 +148,62 @@
         <!-- Hero / Intro -->
         <section class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center mb-20 md:mb-28">
             <div class="lg:col-span-5 relative px-4 sm:px-0">
-                <div class="absolute -top-6 -left-6 w-24 h-24 bg-yellow rounded-full border-[3px] border-ink anim-float"></div>
-                <div class="absolute -bottom-8 -right-6 w-24 h-24 md:w-32 md:h-32 bg-blue shape-triangle anim-drift"></div>
-                <div class="absolute top-1/3 -right-8 w-12 h-24 bg-red hidden md:block anim-pulse"></div>
+                <div id="about-exploded" class="exploded-stage relative select-none" aria-label="Foto profil 3D interaktif — arahkan kursor atau klik ikon kode untuk melihat tampilan exploded view">
+                    <div class="exploded-scene">
+                        <!-- Layer 0: Blueprint Wireframe Backplate -->
+                        <div class="ex-layer ex-layer-grid absolute inset-0">
+                            <span class="absolute -top-2.5 -left-2.5 text-ink font-mono text-xs leading-none">+</span>
+                            <span class="absolute -top-2.5 -right-2.5 text-ink font-mono text-xs leading-none">+</span>
+                            <span class="absolute -bottom-2.5 -left-2.5 text-ink font-mono text-xs leading-none">+</span>
+                            <span class="absolute -bottom-2.5 -right-2.5 text-ink font-mono text-xs leading-none">+</span>
+                            <span class="ex-tag absolute top-3 left-3 bg-ink text-paper px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest">01 / Grid</span>
+                        </div>
 
-                <div class="relative b-card overflow-hidden shadow-[10px_10px_0_0_#111111] anim-pop d-2">
-                    <img class="w-full aspect-[4/5] object-cover" alt="A vibrant and professional portrait of a web developer in a brightly lit studio." src="img/IMG_9522.JPG"/>
-                </div>
+                        <!-- Layer 1: Geometric Primitives -->
+                        <div class="ex-layer ex-about-yellow absolute -top-6 -left-6 w-24 h-24 pointer-events-none">
+                            <div class="w-full h-full bg-yellow rounded-full border-[3px] border-ink anim-float"></div>
+                        </div>
+                        <div class="ex-layer ex-about-blue absolute -bottom-8 -right-6 w-24 h-24 md:w-32 md:h-32 pointer-events-none">
+                            <div class="w-full h-full bg-blue shape-triangle anim-drift"></div>
+                        </div>
+                        <div class="ex-layer ex-about-red absolute top-1/3 -right-8 w-12 h-24 hidden md:block pointer-events-none">
+                            <div class="w-full h-full bg-red anim-pulse"></div>
+                        </div>
 
-                <div class="absolute -bottom-5 -right-2 md:-bottom-6 md:-right-6 w-20 h-20 md:w-28 md:h-28 bg-red border-[3px] border-ink flex items-center justify-center anim-swing">
-                    <span class="text-paper font-display text-2xl md:text-3xl leading-none">&lt;/&gt;</span>
+                        <!-- Layer 2: Detached Bauhaus Ink Shadow Plane -->
+                        <div class="ex-layer ex-layer-shadow absolute inset-0"></div>
+
+                        <!-- Layer 2.5: Cream Paper Mat Frame -->
+                        <div class="ex-layer ex-layer-frame absolute inset-0">
+                            <span class="ex-tag absolute bottom-3 left-3 bg-cream text-ink border-2 border-ink px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest">02 / Frame</span>
+                        </div>
+
+                        <!-- Layer 3: Profile Photo Canvas -->
+                        <div class="ex-layer ex-layer-photo relative b-card overflow-hidden">
+                            <img class="w-full aspect-[4/5] object-cover pointer-events-none" alt="A vibrant and professional portrait of a web developer in a brightly lit studio." src="img/IMG_9522.JPG"/>
+                        </div>
+
+                        <!-- Layer 3.5: Foreground Viewfinder Reticle Overlay -->
+                        <div class="ex-layer ex-layer-reticle absolute inset-0">
+                            <span class="absolute -top-1 -left-1 w-4 h-4 border-t-[3px] border-l-[3px] border-red"></span>
+                            <span class="absolute -top-1 -right-1 w-4 h-4 border-t-[3px] border-r-[3px] border-blue"></span>
+                            <span class="absolute -bottom-1 -left-1 w-4 h-4 border-b-[3px] border-l-[3px] border-yellow"></span>
+                            <span class="absolute -bottom-1 -right-1 w-4 h-4 border-b-[3px] border-r-[3px] border-ink"></span>
+                            <span class="ex-tag absolute top-3 right-3 bg-paper text-ink border-2 border-ink px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest">03 / Profil</span>
+                        </div>
+
+                        <!-- Layer 4: Foreground Toggle Badge & Technical Tag -->
+                        <button id="about-exploded-toggle" type="button" class="ex-layer ex-about-badge absolute -bottom-5 -right-2 md:-bottom-6 md:-right-6 w-20 h-20 md:w-28 md:h-28 bg-red border-[3px] border-ink flex flex-col items-center justify-center gap-0.5 focus:outline-none" aria-pressed="false" title="Toggle Exploded View">
+                            <span id="about-exploded-label" class="anim-swing inline-block text-paper font-display text-2xl md:text-3xl leading-none">&lt;/&gt;</span>
+                        </button>
+                        <span class="ex-tag absolute -bottom-4 left-3 bg-yellow text-ink border-2 border-ink px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest">04 / Exploded 3D</span>
+                    </div>
                 </div>
             </div>
 
             <div class="lg:col-span-7 flex flex-col gap-6 mt-10 lg:mt-0">
                 <p class="b-label inline-block self-start bg-blue text-paper px-3 py-2 anim-rise d-1">Halo! Saya Developer Anda</p>
-                <h1 class="font-display uppercase text-4xl sm:text-5xl md:text-6xl leading-[0.95] tracking-tight anim-rise d-2">
+                <h1 id="magnetic-headline" class="magnetic-type font-display uppercase text-4xl sm:text-5xl md:text-6xl leading-[0.95] tracking-tight anim-rise d-2" aria-label="Membangun Web Berkinerja Tinggi &amp; Terstruktur.">
                     Membangun Web <span class="text-blue">Berkinerja Tinggi</span> &amp; <span class="bg-yellow px-2 inline-block">Terstruktur</span>.
                 </h1>
                 <div class="max-w-xl space-y-4 text-ink/75 font-medium text-base md:text-lg anim-rise d-3">
@@ -302,10 +342,314 @@
                 });
             }, { threshold: 0.1 });
 
-            document.querySelectorAll('section').forEach(section => {
+            document.querySelectorAll('section').forEach((section, index) => {
+                if (index === 0) return;
                 section.classList.add('reveal');
                 observer.observe(section);
             });
+
+            // Magnetic Type Headline
+            const headline = document.getElementById('magnetic-headline');
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            if (headline && !prefersReducedMotion) {
+                const chars = [];
+
+                const splitTextNode = (textNode) => {
+                    const frag = document.createDocumentFragment();
+                    const parts = textNode.nodeValue.split(/(\s+)/);
+
+                    parts.forEach((part) => {
+                        if (!part) return;
+                        if (/^\s+$/.test(part)) {
+                            frag.appendChild(document.createTextNode(' '));
+                            return;
+                        }
+
+                        const wordSpan = document.createElement('span');
+                        wordSpan.className = 'mag-word';
+                        wordSpan.setAttribute('aria-hidden', 'true');
+
+                        for (const ch of part) {
+                            const slot = document.createElement('span');
+                            slot.className = 'mag-slot';
+                            const glyph = document.createElement('span');
+                            glyph.className = 'mag-char';
+                            glyph.textContent = ch;
+                            slot.appendChild(glyph);
+                            wordSpan.appendChild(slot);
+
+                            chars.push({
+                                slot,
+                                glyph,
+                                x: 0,
+                                y: 0,
+                                r: 0,
+                                s: 1,
+                                vx: 0,
+                                vy: 0,
+                                vr: 0,
+                                vs: 0
+                            });
+                        }
+                        frag.appendChild(wordSpan);
+                    });
+
+                    textNode.parentNode.replaceChild(frag, textNode);
+                };
+
+                const walk = (node) => {
+                    const children = Array.from(node.childNodes);
+                    children.forEach((child) => {
+                        if (child.nodeType === Node.TEXT_NODE) {
+                            if (child.nodeValue.trim().length > 0) {
+                                splitTextNode(child);
+                            }
+                        } else if (child.nodeType === Node.ELEMENT_NODE) {
+                            walk(child);
+                        }
+                    });
+                };
+
+                walk(headline);
+
+                let pointerX = -9999;
+                let pointerY = -9999;
+                let pointerActive = false;
+                let rafId = null;
+                let sweepPhase = -1;
+                let lastSweepTime = 0;
+
+                const RADIUS = 155;
+                const STIFFNESS = 0.16;
+                const DAMPING = 0.72;
+
+                const tick = (now) => {
+                    let moving = false;
+
+                    // Periodic idle magnetic wave if user hasn't hovered yet
+                    let virtualX = pointerX;
+                    let virtualY = pointerY;
+                    let virtualActive = pointerActive;
+
+                    if (!pointerActive && sweepPhase >= 0) {
+                        const rect = headline.getBoundingClientRect();
+                        const progress = (now - lastSweepTime) / 1100;
+                        if (progress <= 1) {
+                            virtualActive = true;
+                            virtualX = rect.left + rect.width * progress;
+                            virtualY = rect.top + rect.height * (0.35 + 0.3 * Math.sin(progress * Math.PI));
+                        } else {
+                            sweepPhase = -1;
+                        }
+                    }
+
+                    for (let i = 0; i < chars.length; i++) {
+                        const item = chars[i];
+                        let tx = 0;
+                        let ty = 0;
+                        let tr = 0;
+                        let ts = 1;
+                        let pulled = false;
+
+                        if (virtualActive) {
+                            const rect = item.slot.getBoundingClientRect();
+                            const cx = rect.left + rect.width / 2;
+                            const cy = rect.top + rect.height / 2;
+                            const dx = virtualX - cx;
+                            const dy = virtualY - cy;
+                            const dist = Math.hypot(dx, dy);
+
+                            if (dist < RADIUS) {
+                                const pull = Math.pow(1 - dist / RADIUS, 1.5);
+                                tx = dx * 0.36 * pull;
+                                ty = dy * 0.42 * pull;
+                                tr = (dx / RADIUS) * 14 * pull;
+                                ts = 1 + 0.22 * pull;
+                                pulled = pull > 0.36;
+                            }
+                        }
+
+                        item.vx = (item.vx + (tx - item.x) * STIFFNESS) * DAMPING;
+                        item.vy = (item.vy + (ty - item.y) * STIFFNESS) * DAMPING;
+                        item.vr = (item.vr + (tr - item.r) * STIFFNESS) * DAMPING;
+                        item.vs = (item.vs + (ts - item.s) * STIFFNESS) * DAMPING;
+
+                        item.x += item.vx;
+                        item.y += item.vy;
+                        item.r += item.vr;
+                        item.s += item.vs;
+
+                        item.glyph.classList.toggle('is-pulled', pulled);
+
+                        if (
+                            Math.abs(item.x) > 0.05 ||
+                            Math.abs(item.y) > 0.05 ||
+                            Math.abs(item.r) > 0.05 ||
+                            Math.abs(item.s - 1) > 0.002 ||
+                            Math.abs(item.vx) > 0.05 ||
+                            Math.abs(item.vy) > 0.05
+                        ) {
+                            moving = true;
+                            item.glyph.style.transform =
+                                `translate3d(${item.x.toFixed(2)}px, ${item.y.toFixed(2)}px, 0) rotate(${item.r.toFixed(2)}deg) scale(${item.s.toFixed(3)})`;
+                        } else if (item.glyph.style.transform) {
+                            item.x = 0;
+                            item.y = 0;
+                            item.r = 0;
+                            item.s = 1;
+                            item.glyph.style.transform = '';
+                        }
+                    }
+
+                    if (moving || virtualActive || sweepPhase >= 0) {
+                        rafId = requestAnimationFrame(tick);
+                    } else {
+                        rafId = null;
+                    }
+                };
+
+                const startLoop = () => {
+                    if (!rafId) {
+                        rafId = requestAnimationFrame(tick);
+                    }
+                };
+
+                const triggerSweep = () => {
+                    if (pointerActive) return;
+                    sweepPhase = 0;
+                    lastSweepTime = performance.now();
+                    startLoop();
+                };
+
+                const updatePointer = (x, y) => {
+                    pointerX = x;
+                    pointerY = y;
+                    pointerActive = true;
+                    sweepPhase = -1;
+                    startLoop();
+                };
+
+                window.addEventListener('pointermove', (e) => {
+                    const rect = headline.getBoundingClientRect();
+                    const near =
+                        e.clientX >= rect.left - RADIUS &&
+                        e.clientX <= rect.right + RADIUS &&
+                        e.clientY >= rect.top - RADIUS &&
+                        e.clientY <= rect.bottom + RADIUS;
+                    if (near) {
+                        updatePointer(e.clientX, e.clientY);
+                    } else if (pointerActive) {
+                        pointerActive = false;
+                        startLoop();
+                    }
+                }, { passive: true });
+
+                headline.addEventListener('touchmove', (e) => {
+                    if (e.touches && e.touches[0]) {
+                        updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+                    }
+                }, { passive: true });
+
+                headline.addEventListener('touchend', () => {
+                    pointerActive = false;
+                    startLoop();
+                });
+
+                // Initial showcase wave + gentle periodic magnetic sweep when idle
+                setTimeout(triggerSweep, 650);
+                setInterval(() => {
+                    if (!pointerActive && document.visibilityState === 'visible') {
+                        triggerSweep();
+                    }
+                }, 5500);
+            }
+
+            // About Photo 3D Exploded View Controller
+            const aboutExploded = document.getElementById('about-exploded');
+            const aboutToggle = document.getElementById('about-exploded-toggle');
+            const aboutLabel = document.getElementById('about-exploded-label');
+
+            if (aboutExploded) {
+                let isLocked = false;
+                let isHovered = false;
+                let cycleTimer = null;
+
+                const setExploded = (active) => {
+                    aboutExploded.classList.toggle('is-exploded', active);
+                    if (aboutToggle) {
+                        aboutToggle.setAttribute('aria-pressed', String(active));
+                    }
+                    if (aboutLabel) {
+                        aboutLabel.textContent = active ? '3D' : '</>';
+                    }
+                };
+
+                const scheduleCycle = () => {
+                    clearTimeout(cycleTimer);
+                    if (prefersReducedMotion || isLocked || isHovered) return;
+
+                    const currentlyExploded = aboutExploded.classList.contains('is-exploded');
+                    const delay = currentlyExploded ? 2800 : 3200;
+                    cycleTimer = setTimeout(() => {
+                        if (!isLocked && !isHovered) {
+                            setExploded(!currentlyExploded);
+                            scheduleCycle();
+                        }
+                    }, delay);
+                };
+
+                if (!prefersReducedMotion) {
+                    setTimeout(() => {
+                        if (!isLocked && !isHovered) {
+                            setExploded(true);
+                            scheduleCycle();
+                        }
+                    }, 800);
+                }
+
+                aboutExploded.addEventListener('mouseenter', () => {
+                    isHovered = true;
+                    clearTimeout(cycleTimer);
+                    aboutExploded.classList.add('is-interacting');
+                    if (!isLocked) setExploded(true);
+                });
+
+                aboutExploded.addEventListener('mousemove', (e) => {
+                    if (prefersReducedMotion) return;
+                    const rect = aboutExploded.getBoundingClientRect();
+                    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+                    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+                    aboutExploded.style.setProperty('--ry', `${(nx * 14).toFixed(2)}deg`);
+                    aboutExploded.style.setProperty('--rx', `${(-ny * 12).toFixed(2)}deg`);
+                });
+
+                aboutExploded.addEventListener('mouseleave', () => {
+                    isHovered = false;
+                    aboutExploded.classList.remove('is-interacting');
+                    aboutExploded.style.setProperty('--rx', '0deg');
+                    aboutExploded.style.setProperty('--ry', '0deg');
+                    if (!isLocked) {
+                        setExploded(false);
+                        scheduleCycle();
+                    }
+                });
+
+                const toggleLock = (e) => {
+                    e.stopPropagation();
+                    isLocked = !isLocked;
+                    clearTimeout(cycleTimer);
+                    setExploded(isLocked);
+                    if (!isLocked && !isHovered) {
+                        scheduleCycle();
+                    }
+                };
+
+                aboutExploded.addEventListener('click', toggleLock);
+                if (aboutToggle) {
+                    aboutToggle.addEventListener('click', toggleLock);
+                }
+            }
         });
     </script>
 </body>

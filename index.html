@@ -182,14 +182,43 @@
                 </div>
 
                 <div class="md:col-span-5 relative order-1 md:order-2">
-                    <div class="absolute -top-6 -right-4 w-24 h-24 md:w-36 md:h-36 bg-yellow rounded-full border-[3px] border-ink anim-float"></div>
-                    <div class="absolute -bottom-8 -left-6 w-20 h-20 md:w-32 md:h-32 bg-blue shape-triangle anim-drift"></div>
-                    <div class="absolute top-1/3 -right-8 w-14 h-28 bg-red hidden md:block anim-pulse"></div>
-                    <div class="relative b-card overflow-hidden shadow-[10px_10px_0_0_#111111] anim-pop d-2">
-                        <img class="w-full h-[350px] sm:h-[450px] md:h-[560px] object-cover" alt="Kolase digital yang energik menampilkan bentuk geometris 3D tebal" src="img/8cbf66aa-09c0-44d2-8d3b-fc7c1af7891e.png"/>
-                    </div>
-                    <div class="absolute -bottom-6 left-4 md:left-8 w-16 h-16 md:w-20 md:h-20 bg-ink text-yellow flex items-center justify-center border-[3px] border-ink anim-swing">
-                        <span class="material-symbols-outlined text-2xl md:text-3xl">play_arrow</span>
+                    <div id="hero-exploded" class="exploded-stage relative select-none" aria-label="Visual kolase 3D interaktif — arahkan kursor atau klik tombol untuk melihat tampilan exploded view">
+                        <div class="exploded-scene">
+                            <!-- Layer 0: Blueprint Wireframe Backplate -->
+                            <div class="ex-layer ex-layer-grid absolute inset-0">
+                                <span class="absolute -top-2.5 -left-2.5 text-ink font-mono text-xs leading-none">+</span>
+                                <span class="absolute -top-2.5 -right-2.5 text-ink font-mono text-xs leading-none">+</span>
+                                <span class="absolute -bottom-2.5 -left-2.5 text-ink font-mono text-xs leading-none">+</span>
+                                <span class="absolute -bottom-2.5 -right-2.5 text-ink font-mono text-xs leading-none">+</span>
+                                <span class="ex-tag absolute top-3 left-3 bg-ink text-paper px-2 py-0.5 font-mono text-[10px] uppercase tracking-widest">01 / Grid</span>
+                            </div>
+
+                            <!-- Layer 1: Geometric Primitives (separated Z-planes) -->
+                            <div class="ex-layer ex-shape-yellow absolute -top-6 -right-4 w-24 h-24 md:w-36 md:h-36 pointer-events-none">
+                                <div class="w-full h-full bg-yellow rounded-full border-[3px] border-ink anim-float"></div>
+                            </div>
+                            <div class="ex-layer ex-shape-blue absolute -bottom-8 -left-6 w-20 h-20 md:w-32 md:h-32 pointer-events-none">
+                                <div class="w-full h-full bg-blue shape-triangle anim-drift"></div>
+                            </div>
+                            <div class="ex-layer ex-shape-red absolute top-1/3 -right-8 w-14 h-28 hidden md:block pointer-events-none">
+                                <div class="w-full h-full bg-red anim-pulse"></div>
+                            </div>
+
+                            <!-- Layer 2: Detached Bauhaus Ink Shadow Plane -->
+                            <div class="ex-layer ex-layer-shadow absolute inset-0"></div>
+
+                            <!-- Layer 3: Main Photo Canvas -->
+                            <div class="ex-layer ex-layer-photo relative b-card overflow-hidden">
+                                <img class="w-full h-[350px] sm:h-[450px] md:h-[560px] object-cover pointer-events-none" alt="Kolase digital yang energik menampilkan bentuk geometris 3D tebal" src="img/8cbf66aa-09c0-44d2-8d3b-fc7c1af7891e.png"/>
+                                <span class="ex-tag absolute top-3 right-3 bg-paper text-ink border-2 border-ink px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-widest">03 / Kanvas</span>
+                            </div>
+
+                            <!-- Layer 4: Foreground Toggle Badge & Technical Tag -->
+                            <button id="exploded-toggle" type="button" class="ex-layer ex-layer-badge absolute -bottom-6 left-4 md:left-8 w-16 h-16 md:w-20 md:h-20 bg-ink text-yellow flex items-center justify-center border-[3px] border-ink focus:outline-none" aria-pressed="false" title="Toggle Exploded View">
+                                <span id="exploded-icon" class="anim-swing material-symbols-outlined text-2xl md:text-3xl transition-transform duration-300">layers</span>
+                            </button>
+                            <span class="ex-tag absolute -bottom-5 left-24 md:left-32 bg-yellow text-ink border-2 border-ink px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest">04 / Exploded 3D</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -459,6 +488,90 @@
         }, { threshold: 0.12 });
 
         revealTargets.forEach(el => observer.observe(el));
+
+        // 3. Hero 3D Exploded View Controller
+        const explodedStage = document.getElementById('hero-exploded');
+        const explodedToggle = document.getElementById('exploded-toggle');
+        const explodedIcon = document.getElementById('exploded-icon');
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        if (explodedStage) {
+            let isLocked = false;
+            let isHovered = false;
+            let cycleTimer = null;
+
+            const setExploded = (active) => {
+                explodedStage.classList.toggle('is-exploded', active);
+                if (explodedToggle) {
+                    explodedToggle.setAttribute('aria-pressed', String(active));
+                }
+                if (explodedIcon) {
+                    explodedIcon.textContent = active ? 'close_fullscreen' : 'layers';
+                }
+            };
+
+            const scheduleCycle = () => {
+                clearTimeout(cycleTimer);
+                if (prefersReducedMotion || isLocked || isHovered) return;
+
+                const currentlyExploded = explodedStage.classList.contains('is-exploded');
+                const delay = currentlyExploded ? 2800 : 3200;
+                cycleTimer = setTimeout(() => {
+                    if (!isLocked && !isHovered) {
+                        setExploded(!currentlyExploded);
+                        scheduleCycle();
+                    }
+                }, delay);
+            };
+
+            if (!prefersReducedMotion) {
+                setTimeout(() => {
+                    if (!isLocked && !isHovered) {
+                        setExploded(true);
+                        scheduleCycle();
+                    }
+                }, 750);
+            }
+
+            explodedStage.addEventListener('mouseenter', () => {
+                isHovered = true;
+                clearTimeout(cycleTimer);
+                explodedStage.classList.add('is-interacting');
+                if (!isLocked) setExploded(true);
+            });
+
+            explodedStage.addEventListener('mousemove', (e) => {
+                if (prefersReducedMotion) return;
+                const rect = explodedStage.getBoundingClientRect();
+                const nx = (e.clientX - rect.left) / rect.width - 0.5;
+                const ny = (e.clientY - rect.top) / rect.height - 0.5;
+                explodedStage.style.setProperty('--ry', `${(nx * 14).toFixed(2)}deg`);
+                explodedStage.style.setProperty('--rx', `${(-ny * 12).toFixed(2)}deg`);
+            });
+
+            explodedStage.addEventListener('mouseleave', () => {
+                isHovered = false;
+                explodedStage.classList.remove('is-interacting');
+                explodedStage.style.setProperty('--rx', '0deg');
+                explodedStage.style.setProperty('--ry', '0deg');
+                if (!isLocked) {
+                    setExploded(false);
+                    scheduleCycle();
+                }
+            });
+
+            if (explodedToggle) {
+                explodedToggle.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    isLocked = !isLocked;
+                    clearTimeout(cycleTimer);
+                    setExploded(isLocked);
+                    if (!isLocked && !isHovered) {
+                        scheduleCycle();
+                    }
+                });
+            }
+        }
     </script>
 </body>
 </html>
